@@ -1,0 +1,192 @@
+:root {
+  color-scheme: light dark;
+  font-size: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: radial-gradient(circle at top left, #ffe1f2 0%, #f4f7ff 30%, #ffffff 70%);
+  color: #0f172a;
+}
+
+body {
+  display: flex;
+}
+
+.page {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #fef6ff 0%, #e8f9ff 50%, #f9fff3 100%);
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4rem;
+  pointer-events: none;
+  filter: blur(0.5px);
+  opacity: 0.2;
+}
+
+.backdrop-word {
+  font-size: clamp(3rem, 10vw, 9rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #0ea5e9;
+  animation: pulse 10s infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translateY(-15px) scale(1.1);
+    opacity: 0.35;
+  }
+}
+
+.card {
+  position: relative;
+  backdrop-filter: blur(22px);
+  border-radius: 24px;
+  padding: clamp(2rem, 4vw, 3.5rem);
+  max-width: 720px;
+  display: grid;
+  gap: 1.75rem;
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 40px 120px rgba(15, 23, 42, 0.12);
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(120deg, rgba(14, 165, 233, 0.3), rgba(236, 72, 153, 0.3));
+  z-index: -1;
+  filter: blur(35px);
+}
+
+.eyebrow {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: rgba(15, 23, 42, 0.6);
+}
+
+.headline {
+  font-size: clamp(2.75rem, 5vw, 3.75rem);
+  line-height: 1.1;
+  background: linear-gradient(120deg, #0ea5e9, #f97316, #ec4899);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.body {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: rgba(15, 23, 42, 0.8);
+}
+
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.25rem;
+}
+
+.mood-card {
+  padding: 1.5rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.05);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.mood-card h2 {
+  font-size: 1.25rem;
+  color: rgba(15, 23, 42, 0.85);
+}
+
+.mood-card p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(15, 23, 42, 0.7);
+}
+
+.mood-badge {
+  display: inline-flex;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(14, 165, 233, 0.18);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: #0284c7;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.95rem;
+  color: rgba(15, 23, 42, 0.6);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.4rem;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #0ea5e9, #a855f7);
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 10px 30px rgba(14, 165, 233, 0.35);
+}
+
+.cta:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(168, 85, 247, 0.45);
+}
+
+.signature {
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .card {
+    margin: 1.5rem;
+    padding: 2rem;
+  }
+
+  .backdrop {
+    gap: 2rem;
+    opacity: 0.1;
+  }
+}
